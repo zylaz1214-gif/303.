@@ -1,0 +1,26 @@
+@echo off
+title Cleaner By Khadafi
+color b
+echo Nettoyage en cours...
+
+echo [1/6] Fichiers temporaires...
+del /s /f /q %temp%\*
+
+echo [2/6] Cache DNS...
+ipconfig /flushdns
+
+echo [3/6] Menu récent...
+del /q /f /s "%APPDATA%\Microsoft\Windows\Recent\*"
+
+echo [4/6] Fichiers temporaires Internet...
+RunDll32.exe InetCpl.cpl,ClearMyTracksByProcess 8
+
+echo [5/6] Fichiers journaux...
+del /f /s /q %SystemRoot%\*.log
+
+echo [6/6] Nettoyage final...
+%SystemRoot%\System32\rundll32.exe advapi32.dll,ProcessIdleTasks
+
+echo.
+echo Nettoyage terminé avec succès !
+pause
